@@ -140,38 +140,13 @@ Welcome to the WebServerAndClient wiki!
    ```
 
 ## Updating information
-1. Publish to `user/{username}/ambulance/{id}/data` to update ambulance information.
-   ```
-   {
-      "location": {
-         "latitude": "53.245354", 
-         "longitude": "-127.27435"
-      }, 
-      "timestamp": "2018-10-25 14:30:59"
-   }
-   ```
+1. Publish to `user/{username}/ambulance/{id}/data` to update ambulance information. 
 
 2. Publish to `user/{username}/hospital/{id}/data` to update hospital information.
-   ```
-   {
-      "location": {
-         "latitude": "53.245354", 
-         "longitude": "-127.27435"
-      }, 
-      "timestamp": "2018-10-25 14:30:59"
-   }
-   ```
 
 3. Publish to `user/{username}/hospital/{id}/equipment/{equipment__name}/data` to update hospital equipment information.
-   ```
-   {
-      "location": {
-         "latitude": "53.245354", 
-         "longitude": "-127.27435"
-      }, 
-      "timestamp": "2018-10-25 14:30:59"
-   }
-   ```
+
+Format is the same as shown in Section [Retrieving information](#retrieving-information).
 
 # Correspondence between API calls and MQTT topics
 
