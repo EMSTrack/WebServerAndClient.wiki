@@ -1,5 +1,178 @@
 Welcome to the WebServerAndClient wiki!
 
+# MQTT Message flow
+
+### Login
+1. Connect to MQTT using `username` and `password`.
+2. Subscribe to `user/{username}/profile` to retrieve ambulances and hospitals available as json. Expected format is:
+   ```
+   {
+     "ambulances": [
+       {
+         "ambulance_id": 1,
+         "ambulance_identifier": "BUD1234",
+         "can_read": true,
+         "can_write": true
+       },
+       {
+         "ambulance_id": 2,
+         "ambulance_identifier": "BUH4321",
+         "can_read": true,
+         "can_write": true
+       },
+       {
+         "ambulance_id": 34,
+         "ambulance_identifier": "BUH1111",
+         "can_read": true,
+         "can_write": true
+       },
+       {
+         "ambulance_id": 35,
+         "ambulance_identifier": "BUJ1616",
+         "can_read": true,
+         "can_write": true
+       }
+     ],
+     "hospitals": [
+       {
+         "hospital_id": 34,
+         "hospital_name": "Hospital Nuevo",
+         "can_read": true,
+         "can_write": true
+       },
+       {
+         "hospital_id": 35,
+         "hospital_name": "Hospital Viejo",
+         "can_read": true,
+         "can_write": true
+       },
+       {
+         "hospital_id": 36,
+         "hospital_name": "Another Hospital",
+         "can_read": true,
+         "can_write": true
+       },
+       {
+         "hospital_id": 37,
+         "hospital_name": "Yet another",
+         "can_read": true,
+         "can_write": true
+       },
+       {
+         "hospital_id": 38,
+         "hospital_name": "Uno mas",
+         "can_read": true,
+         "can_write": true
+       }
+     ]
+   }
+   ```
+
+## Retrieving information
+1. Subscribe to `ambulance/{id}/data` to retrieve ambulance information. Expected format is:
+   ```
+   {
+     "id": 2,
+     "identifier": "BUH4321",
+     "capability": "A",
+     "status": "AV",
+     "orientation": 0,
+     "location": {
+       "latitude": "32.51667385665262",
+       "longitude": "-117.0299291610718"
+     },
+     "location_timestamp": null,
+     "comment": null,
+     "updated_by": 1,
+     "updated_on": "2018-01-17T01:15:45.972000Z"
+   }
+   ```
+
+2. Subscribe to `hospital/{id}/data` to retrieve hospital information. Expected format is:
+   ```
+   {
+     "id": 34,
+     "number": "1234",
+     "street": "Unknown Street",
+     "unit": null,
+     "city": "Tijuana",
+     "state": "BC",
+     "zipcode": "92093",
+     "country": "MX",
+     "location": {
+       "latitude": "32.5149",
+       "longitude": "-117.0382"
+     },
+     "name": "Hospital Nuevo",
+     "comment": null,
+     "updated_by": 1,
+     "updated_on": "2018-01-16T18:17:19.678000Z"
+   }
+   ```
+
+3. Subscribe to `hospital/{id}/equipment/metadata` to retrieve hospital equipment metadata information. Expected format is:
+   ```
+   [
+     {
+       "id": 2,
+       "name": "Beds",
+       "etype": "I",
+       "toggleable": false
+     }
+   ]
+   ```
+
+4. Subscribe to `hospital/{id}/equipment/{equipment__name}/data` to retrieve hospital equipment information. Expected format is:
+   ```
+   [
+     {
+       "hospital_id": 38,
+       "hospital_name": "Uno mas",
+       "equipment_id": 2,
+       "equipment_name": "Beds",
+       "equipment_etype": "I",
+       "value": "132",
+       "comment": null,
+       "updated_by": 1,
+       "updated_on": "2018-01-16T22:39:45.280000Z"
+     }
+   ]
+   ```
+
+## Updating information
+1. Publish to `user/{username}/ambulance/{id}/data` to update ambulance information.
+   ```
+   {
+      "location": {
+         "latitude": "53.245354", 
+         "longitude": "-127.27435"
+      }, 
+      "timestamp": "2018-10-25 14:30:59"
+   }
+   ```
+
+2. Publish to `user/{username}/hospital/{id}/data` to update hospital information.
+   ```
+   {
+      "location": {
+         "latitude": "53.245354", 
+         "longitude": "-127.27435"
+      }, 
+      "timestamp": "2018-10-25 14:30:59"
+   }
+   ```
+
+3. Publish to `user/{username}/hospital/{id}/equipment/{equipment__name}/data` to update hospital equipment information.
+   ```
+   {
+      "location": {
+         "latitude": "53.245354", 
+         "longitude": "-127.27435"
+      }, 
+      "timestamp": "2018-10-25 14:30:59"
+   }
+   ```
+
 # Correspondence between API calls and MQTT topics
 
 ## Ambulances
@@ -34,3 +207,10 @@ GET | api/hospital/{id}/metadata/ | SUB | hospital/{id}/metadata | Hospital equi
 METHOD | API | METHOD | MQTT | Description
 -------|-----|--------|------|------------
 GET | api/user/{username}/profile/ | SUB | user/{username}/profile | List of hospital and ambulance permissions
+
+# MQTT exclusive topics
+
+METHOD | MQTT | Description
+-------|------|------------
+SUB | user/{username}/error | Error messages from django generated after successfully posting a message
+
