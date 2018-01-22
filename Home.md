@@ -4,7 +4,8 @@ Welcome to the WebServerAndClient wiki!
 
 ### Login
 1. Connect to MQTT using `username` and `password`.
-2. Subscribe to `user/{username}/profile` to retrieve ambulances and hospitals available as json. Expected format is:
+2. Subscribe to `user/{username}/error` to retrieve eventual errors.
+3. Subscribe to `user/{username}/profile` to retrieve ambulances and hospitals available. Expected format is:
    ```
    {
      "ambulances": [
