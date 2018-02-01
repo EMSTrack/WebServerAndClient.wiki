@@ -111,7 +111,7 @@ Welcome to the WebServerAndClient wiki!
    }
    ```
 
-3. Subscribe to `hospital/{id}/equipment/metadata` to retrieve hospital equipment metadata information. Expected format is:
+3. Subscribe to `hospital/{id}/metadata` to retrieve hospital equipment metadata information. Expected format is:
    ```
    [
      {
