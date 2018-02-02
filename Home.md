@@ -3,9 +3,11 @@ Welcome to the WebServerAndClient wiki!
 # MQTT Message flow
 
 ### Login
-1. Connect to MQTT using `username` and `password`.
-2. Subscribe to `user/{username}/error` to retrieve eventual errors.
-3. Subscribe to `user/{username}/profile` to retrieve ambulances and hospitals available. Expected format is:
+1. Connect to MQTT using `username` and `password` and *Will* 
+    user/{username}/client/{client-id}/status disconnected
+2. Publish `online` to `user/{username}/client/{client-id}/status`. 
+3. Subscribe to `user/{username}/error` to retrieve eventual errors.
+4. Subscribe to `user/{username}/profile` to retrieve ambulances and hospitals available. Expected format is:
    ```
    {
      "ambulances": [
@@ -148,6 +150,9 @@ Welcome to the WebServerAndClient wiki!
 3. Publish to `user/{username}/hospital/{id}/equipment/{equipment__name}/data` to update hospital equipment information.
 
 Format is the same as shown in Section [Retrieving information](#retrieving-information).
+
+## Logging out
+1. Publish `offline` to `user/{username}/client/{client-id}/status`. 
 
 # Correspondence between API calls and MQTT topics
 
