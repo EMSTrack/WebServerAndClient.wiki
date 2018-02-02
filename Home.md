@@ -238,4 +238,5 @@ GET | api/settings/ | SUB | settings | Retrieve settings and defaults
 METHOD | MQTT | Description
 -------|------|------------
 SUB | user/{username}/error | Error messages from django generated after successfully posting a message
+SUB | user/{username}/client/{client-id}/status | Used to communicate connection status of client: `"online"` and `"offline"` should be posted at login and logout. `"disconnected"` should be posted as a **will** message in case of unexpected disconnection.
 
