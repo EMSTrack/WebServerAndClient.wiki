@@ -5,9 +5,42 @@ Welcome to the WebServerAndClient wiki!
 ### Login
 1. Connect to MQTT using `username` and `password` and *Will* 
     user/{username}/client/{client-id}/status disconnected
-2. Publish `online` to `user/{username}/client/{client-id}/status`. 
+2. Publish `online` to `user/{username}/client/{client-id}/status`.
 3. Subscribe to `user/{username}/error` to retrieve eventual errors.
-4. Subscribe to `user/{username}/profile` to retrieve ambulances and hospitals available. Expected format is:
+4. Subscribe to `settings` to retrieve settings and defaults. Expected format is:
+   ````
+   {
+     "AmbulanceStatus": {
+       "UK": "Unknown",
+       "AV": "Available",
+       "OS": "Out of service",
+       "PB": "Patient bound",
+       "AP": "At patient",
+       "HB": "Hospital bound",
+       "AH": "At hospital"
+     },
+     "AmbulanceCapability": {
+       "B": "Basic",
+       "A": "Advanced",
+       "R": "Rescue"
+     },
+     "EquipmentType": {
+       "B": "Boolean",
+       "I": "Integer",
+       "S": "String"
+     },
+     "Defaults": {
+       "location": {
+         "latitude": "32.5149",
+         "longitude": "-117.0382"
+       },
+       "state": "BC",
+       "city": "Tijuana",
+       "country": "MX"
+     }
+   }
+   ```
+5. Subscribe to `user/{username}/profile` to retrieve ambulances and hospitals available. Expected format is:
    ```
    {
      "ambulances": [
