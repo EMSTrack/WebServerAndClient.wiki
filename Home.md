@@ -227,6 +227,12 @@ METHOD | API | METHOD | MQTT | Description
 -------|-----|--------|------|------------
 GET | api/user/{username}/profile/ | SUB | user/{username}/profile | List of hospital and ambulance permissions
 
+## Settings
+
+METHOD | API | METHOD | MQTT | Description
+-------|-----|--------|------|------------
+GET | api/settings/ | SUB | settings | Retrieve settings and defaults
+
 # MQTT exclusive topics
 
 METHOD | MQTT | Description
