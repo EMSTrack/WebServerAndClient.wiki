@@ -166,19 +166,17 @@ Welcome to the WebServerAndClient wiki!
 
 4. Subscribe to `hospital/{id}/equipment/{equipment__name}/data` to retrieve hospital equipment information. Expected format is:
    ```
-   [
-     {
-       "hospital_id": 38,
-       "hospital_name": "Uno mas",
-       "equipment_id": 2,
-       "equipment_name": "Beds",
-       "equipment_etype": "I",
-       "value": "132",
-       "comment": null,
-       "updated_by": 1,
-       "updated_on": "2018-01-16T22:39:45.280000Z"
-     }
-   ]
+   {
+     "hospital_id": 38,
+     "hospital_name": "Uno mas",
+     "equipment_id": 2,
+     "equipment_name": "Beds",
+     "equipment_etype": "I",
+     "value": "132",
+     "comment": null,
+     "updated_by": 1,
+     "updated_on": "2018-01-16T22:39:45.280000Z"
+   }
    ```
 
 ## Updating information
