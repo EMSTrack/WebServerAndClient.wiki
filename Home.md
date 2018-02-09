@@ -13,9 +13,9 @@ Welcome to the WebServerAndClient wiki!
 2. Publish `"online"` to `user/{username}/client/{client-id}/status`.
 3. Subscribe to `user/{username}/error` to retrieve eventual errors.
 4. Subscribe to `settings` to retrieve settings and defaults. Expected format is:
-   ````
+   ```
    {
-     "AmbulanceStatus": {
+     "ambulance_status": {
        "UK": "Unknown",
        "AV": "Available",
        "OS": "Out of service",
@@ -24,17 +24,17 @@ Welcome to the WebServerAndClient wiki!
        "HB": "Hospital bound",
        "AH": "At hospital"
      },
-     "AmbulanceCapability": {
+     "ambulance_capability": {
        "B": "Basic",
        "A": "Advanced",
        "R": "Rescue"
      },
-     "EquipmentType": {
+     "equipment_type": {
        "B": "Boolean",
        "I": "Integer",
        "S": "String"
      },
-     "Defaults": {
+     "defaults": {
        "location": {
          "latitude": "32.5149",
          "longitude": "-117.0382"
@@ -45,6 +45,7 @@ Welcome to the WebServerAndClient wiki!
      }
    }
    ```
+
 5. Subscribe to `user/{username}/profile` to retrieve ambulances and hospitals available. Expected format is:
    ```
    {
