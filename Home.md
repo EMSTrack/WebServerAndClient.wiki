@@ -119,7 +119,7 @@ Welcome to the WebServerAndClient wiki!
 
 ### Requesting and streaming locations
 
-1. Subscribe to `ambulance/{id}/client/{client-id}/status`
+1. Subscribe to `ambulance/{id}/location_client/{client-id}/status`
 
 2. Publish `"ambulance location request"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true`.
 
