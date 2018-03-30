@@ -112,12 +112,30 @@ Welcome to the WebServerAndClient wiki!
 
 ## Additional handshake for ambulance clients
 
+### Login in and out of applications
+
 1. Publish `"ambulance login"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` when logging in. 
-2. Subscribe to `ambulance/{id}/location/client`
-3. Publish `"request"` to `user/{username}/client/{client-id}/ambulance/{id}/location` with `qos = 2` and `retain = false` when logging in.
-4. Start publishing location updates when `ambulance/{id}/location/client` matches your `client-id`.
-5. Stop publishing location updates when `ambulance/{id}/location/client` is no longer your `client-id`.
-6. Publish `"ambulance logout"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` when logging out.
+2. Publish `"ambulance logout"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` when logging out.
+
+### Requesting and streaming locations
+
+1. Subscribe to `ambulance/{id}/client/{client-id}/status`
+
+2. Publish `"ambulance location request"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true`.
+
+3. If `ambulance/{id}/location_client/{client-id}/status` becomes `"start"`
+   
+   Publish `"ambulance location started"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` and start streaming locations.
+
+4. If `ambulance/{id}/location_client/{client-id}/status` becomes `"denied"`
+   
+   Do not start streaming location.
+
+5. If `ambulance/{id}/client/{client-id}/status` becomes `"stop"`
+
+   Stop streaming location.
+
+6. Publish `"ambulance location stopped"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` when you finish streaming locations.
 
 ## Additional handshake for hospital clients
 1. Publish `"online"` to `user/{username}/client/{client-id}/hospital/{id}/status` with `qos = 2` and `retain = true` when logging in. 
