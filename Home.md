@@ -7,10 +7,10 @@ Welcome to the WebServerAndClient wiki!
 
    * topic: `user/{username}/client/{client-id}/status`
    * payload: `disconnected`
-   * qos: 1
+   * qos: 2
    * retain: True
 
-2. Publish `"online"` to `user/{username}/client/{client-id}/status` with `qos = 1` and `retain = True`.
+2. Publish `"online"` to `user/{username}/client/{client-id}/status` with `qos = 2` and `retain = True`.
 3. Subscribe to `user/{username}/error` to retrieve eventual errors.
 4. Subscribe to `settings` to retrieve settings and defaults. Expected format is:
    ```
@@ -112,15 +112,15 @@ Welcome to the WebServerAndClient wiki!
 
 ## Additional handshake for ambulance clients
 
-1. Publish `"online"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 1` and `retain = true` when logging in. 
+1. Publish `"online"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` when logging in. 
 2. Subscribe to `ambulance/{id}/location/client`
-3. Publish `"request"` to `user/{username}/client/{client-id}/ambulance/{id}/location` with `qos = 1` and `retain = false` when logging in.
+3. Publish `"request"` to `user/{username}/client/{client-id}/ambulance/{id}/location` with `qos = 2` and `retain = false` when logging in.
 4. Start publishing location updates when `ambulance/{id}/location/client` matches your `client-id`.
 5. Stop publishing location updates when `ambulance/{id}/location/client` is no longer your `client-id`.
-6. Publish `"offline"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 1` and `retain = true` when logging out. 
+6. Publish `"offline"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` when logging out. 
 
 ## Additional handshake for hospital clients
-1. Publish `"online"` to `user/{username}/client/{client-id}/hospital/{id}/status` with `qos = 1` and `retain = true` when logging in. 
+1. Publish `"online"` to `user/{username}/client/{client-id}/hospital/{id}/status` with `qos = 2` and `retain = true` when logging in. 
 2. Publish `"offline"` to clear `user/{username}/client/{client-id}/hospital/{id}/status` when logging out. 
 
 ## Retrieving information
