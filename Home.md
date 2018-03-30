@@ -119,25 +119,10 @@ Welcome to the WebServerAndClient wiki!
 
 ### Requesting and streaming locations
 
-1. Subscribe to `ambulance/{id}/location_client/{client-id}/status`
-
-2. Publish `"ambulance location request"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true`.
-
-3. If `ambulance/{id}/location_client/{client-id}/status` becomes `"start"`
-   
-   Publish `"ambulance location started"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` and start streaming locations.
-
-   `ambulance/{id}/location_client/{client-id}/status` becomes `"ok"`
-
-4. If `ambulance/{id}/location_client/{client-id}/status` becomes `"denied"`
-   
-   Do not start streaming location.
-
-5. If `ambulance/{id}/client/{client-id}/status` becomes `"stop"`
-
-   Stop streaming location.
-
-6. Publish `"ambulance location stopped"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` when you finish streaming locations.
+1. Subscribe to `ambulance/{id}/data`
+2. Publish `{"location_client": client_id}` to `user/{username}/ambulance/data`.
+3. Start streaming locations when `location_client` in `ambulance/{id}/data` matches `client_id`.
+4. Stop streaming locations when `location_client` in `ambulance/{id}/data` no longer matches `client_id`.
 
 ## Additional handshake for hospital clients
 1. Publish `"online"` to `user/{username}/client/{client-id}/hospital/{id}/status` with `qos = 2` and `retain = true` when logging in. 
