@@ -127,6 +127,8 @@ Welcome to the WebServerAndClient wiki!
    
    Publish `"ambulance location started"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` and start streaming locations.
 
+   `ambulance/{id}/location_client/{client-id}/status` becomes `"ok"`
+
 4. If `ambulance/{id}/location_client/{client-id}/status` becomes `"denied"`
    
    Do not start streaming location.
