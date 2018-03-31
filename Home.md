@@ -120,9 +120,10 @@ Welcome to the WebServerAndClient wiki!
 ### Requesting and streaming locations
 
 1. Subscribe to `ambulance/{id}/data`
-2. Publish `{"location_client": client_id}` to `user/{username}/ambulance/data`.
+2. Publish `{"location_client": client_id}` to `user/{username}/ambulance/{id}/data`.
 3. Start streaming locations when `location_client` in `ambulance/{id}/data` matches `client_id`.
 4. Stop streaming locations when `location_client` in `ambulance/{id}/data` no longer matches `client_id`.
+5. Publish `{"location_client": null}` to `user/{username}/ambulance/{id}/data` to stop streaming data.
 
 ## Additional handshake for hospital clients
 1. Publish `"online"` to `user/{username}/client/{client-id}/hospital/{id}/status` with `qos = 2` and `retain = true` when logging in. 
