@@ -112,7 +112,7 @@ Welcome to the WebServerAndClient wiki!
 
 ## Additional handshake for ambulance clients
 
-### Login in and out of applications
+### Log in and out of applications
 
 1. Publish `"ambulance login"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` when logging in. 
 2. Publish `"ambulance logout"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` when logging out.
@@ -127,6 +127,7 @@ Welcome to the WebServerAndClient wiki!
 6. Publish `{"location_client": null}` to `user/{username}/ambulance/{id}/data` to unlock streaming data.
 
 ## Additional handshake for hospital clients
+
 1. Publish `"online"` to `user/{username}/client/{client-id}/hospital/{id}/status` with `qos = 2` and `retain = true` when logging in. 
 2. Publish `"offline"` to clear `user/{username}/client/{client-id}/hospital/{id}/status` when logging out. 
 
@@ -144,6 +145,7 @@ Welcome to the WebServerAndClient wiki!
        "longitude": "-117.0299291610718"
      },
      "location_timestamp": null,
+     "location_client": "clientUniqueId12345678",
      "comment": null,
      "updated_by": 1,
      "updated_on": "2018-01-17T01:15:45.972000Z"
