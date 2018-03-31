@@ -124,6 +124,7 @@ Welcome to the WebServerAndClient wiki!
 3. Start streaming locations when `location_client` in `ambulance/{id}/data` matches `client_id`.
 4. Stop streaming locations when `location_client` in `ambulance/{id}/data` no longer matches `client_id`.
 5. Publish `{"location_client": null}` to `user/{username}/ambulance/{id}/data` to stop streaming data.
+6. Publish `{"location_client": null}` to `user/{username}/ambulance/{id}/data` to unlock streaming data.
 
 ## Additional handshake for hospital clients
 1. Publish `"online"` to `user/{username}/client/{client-id}/hospital/{id}/status` with `qos = 2` and `retain = true` when logging in. 
