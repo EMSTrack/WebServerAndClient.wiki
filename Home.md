@@ -143,7 +143,7 @@ Welcome to the WebServerAndClient wiki!
        "latitude": "32.51667385665262",
        "longitude": "-117.0299291610718"
      },
-     "location_timestamp": null,
+     "timestamp": null,
      "location_client": "clientUniqueId12345678",
      "comment": null,
      "updated_by": 1,
