@@ -123,7 +123,7 @@ Welcome to the WebServerAndClient wiki!
 2. Publish `{"location_client": client_id}` to `user/{username}/ambulance/{id}/data`.
 3. Start streaming locations when `location_client` in `ambulance/{id}/data` matches `client_id`.
 4. Stop streaming locations when `location_client` in `ambulance/{id}/data` no longer matches `client_id`.
-5. Publish `{"location_client": null}` to `user/{username}/ambulance/{id}/data` to stop streaming data or hijack current streaming source.
+5. Publish `{"location_client": ""}` to `user/{username}/ambulance/{id}/data` to stop streaming data or hijack current streaming source.
 
 ## Additional handshake for hospital clients
 
