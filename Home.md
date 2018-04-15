@@ -10,8 +10,8 @@ Welcome to the WebServerAndClient wiki!
    * qos: 2
    * retain: True
 
-2. Publish `"online"` to `user/{username}/client/{client-id}/status` with `qos = 2` and `retain = True`.
-3. Subscribe to `user/{username}/error` to retrieve eventual errors.
+2. Subscribe to `user/{username}/client/{client-id}/error` to retrieve eventual errors.
+3. Publish `"online"` to `user/{username}/client/{client-id}/status` with `qos = 2` and `retain = True`.
 4. Subscribe to `settings` to retrieve settings and defaults. Expected format is:
    ```
    {
@@ -120,10 +120,10 @@ Welcome to the WebServerAndClient wiki!
 ### Requesting and streaming locations
 
 1. Subscribe to `ambulance/{id}/data`
-2. Publish `{"location_client": client_id}` to `user/{username}/ambulance/{id}/data`.
+2. Publish `{"location_client": client_id}` to `user/{username}/client/{client-id}/ambulance/{id}/data`.
 3. Start streaming locations when `location_client` in `ambulance/{id}/data` matches `client_id`.
 4. Stop streaming locations when `location_client` in `ambulance/{id}/data` no longer matches `client_id`.
-5. Publish `{"location_client": ""}` to `user/{username}/ambulance/{id}/data` to stop streaming data or hijack current streaming source.
+5. Publish `{"location_client": ""}` to `user/{username}/client/{client-id}/ambulance/{id}/data` to stop streaming data or hijack current streaming source.
 
 ## Additional handshake for hospital clients
 
@@ -202,11 +202,11 @@ Welcome to the WebServerAndClient wiki!
    ```
 
 ## Updating information
-1. Publish to `user/{username}/ambulance/{id}/data` to update ambulance information. 
+1. Publish to `user/{username}/client/{client-id}/ambulance/{id}/data` to update ambulance information. 
 
-2. Publish to `user/{username}/hospital/{id}/data` to update hospital information.
+2. Publish to `user/{username}/client/{client-id}/hospital/{id}/data` to update hospital information.
 
-3. Publish to `user/{username}/hospital/{id}/equipment/{equipment__name}/data` to update hospital equipment information.
+3. Publish to `user/{username}/client/{client-id}/hospital/{id}/equipment/{equipment__name}/data` to update hospital equipment information.
 
 Format is the same as shown in Section [Retrieving information](#retrieving-information).
 
@@ -222,7 +222,7 @@ METHOD | API | METHOD | MQTT | Description
 GET | api/ambulance/ | --- | --- | List of ambulances
 POST | api/ambulance/ | --- | --- | Create new ambulance
 GET | api/ambulance/{id}/ | SUB | ambulance/{id}/data | Get existing ambulance
-PATCH/PUT | api/ambulance/{id}/ | PUB | user/{username}/ambulance/{id}/data | Modify existing ambulance
+PATCH/PUT | api/ambulance/{id}/ | PUB | user/{username}/client/{client-id}/ambulance/{id}/data | Modify existing ambulance
 
 ## Hospitals
 
@@ -231,7 +231,7 @@ METHOD | API | METHOD | MQTT | Description
 GET | api/hospital/ | --- | --- | List of hospitals
 POST | api/hospital/ | --- | --- | Create new hospital
 GET | api/hospital/{id}/ | SUB | hospital/{id}/data | Get existing hospital
-PATCH/PUT | api/hospital/{id}/ | PUB | user/{username}/hospital/{id}/data | Modify existing hospital
+PATCH/PUT | api/hospital/{id}/ | PUB | user/{username}/client/{client-id}/hospital/{id}/data | Modify existing hospital
 
 ## Hospital Equipment
 
@@ -239,7 +239,7 @@ METHOD | API | METHOD | MQTT | Description
 -------|-----|--------|------|------------
 GET | api/hospital/{id}/equipment/ | --- | --- | List of hospital equipment
 GET | api/hospital/{id}/equipment/{equipment__name}/ | SUB | hospital/{id}/equipment/{equipment__name}/data | Get existing hospital equipment
-PATCH/PUT | api/hospital/{id}/equipment/{equipment__name}/ | PUB | user/{username}/hospital/{id}/equipment/{equipment__name}/data | Modify existing hospital equipment
+PATCH/PUT | api/hospital/{id}/equipment/{equipment__name}/ | PUB | user/{username}/client/{client-id}/hospital/{id}/equipment/{equipment__name}/data | Modify existing hospital equipment
 GET | api/hospital/{id}/metadata/ | SUB | hospital/{id}/metadata | Hospital equipment metadata
 
 ## Profile
@@ -258,6 +258,6 @@ GET | api/settings/ | SUB | settings | Retrieve settings and defaults
 
 METHOD | MQTT | Description
 -------|------|------------
-SUB | user/{username}/error | Error messages from django generated after successfully posting a message
+SUB | user/{username}/client/{client-id}/error | Error messages from django generated after successfully posting a message
 SUB | user/{username}/client/{client-id}/status | Used to communicate connection status of client: `"online"` and `"offline"` should be posted at login and logout. `"disconnected"` should be posted as a **will** message in case of unexpected disconnection.
 
