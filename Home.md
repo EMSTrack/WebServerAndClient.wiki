@@ -29,6 +29,18 @@ Welcome to the WebServerAndClient wiki!
        "A": "Advanced",
        "R": "Rescue"
      },
+     "call_priority": {
+       "A": "Resucitation"
+       "B": "Emergent"
+       "C": "Urgent"
+       "D": "Less urgent"
+       "E": "Not urgent"
+     },
+     "call_status": {
+       "O": "Ongoing"
+       "P": "Pending"
+       "F": "Finished"
+     },
      "equipment_type": {
        "B": "Boolean",
        "I": "Integer",
