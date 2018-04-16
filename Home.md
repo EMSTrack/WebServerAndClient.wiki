@@ -118,6 +118,28 @@ Welcome to the WebServerAndClient wiki!
          "can_read": true,
          "can_write": true
        }
+     ],
+     "call": [
+       {
+         "call_id": 1,
+         "can_read": true,
+         "can_write": true
+       },
+       {
+         "call_id": 2,
+         "can_read": true,
+         "can_write": true
+       },
+       {
+         "call_id": 34,
+         "can_read": true,
+         "can_write": true
+       },
+       {
+         "call_id": 35,
+         "can_read": true,
+         "can_write": true
+       }
      ]
    }
    ```
