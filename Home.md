@@ -234,6 +234,35 @@ Welcome to the WebServerAndClient wiki!
      "updated_on": "2018-01-16T22:39:45.280000Z"
    }
    ```
+5. Subscribe to `call/{id}/data` to retrieve call information. Expected format is:
+   ```
+   {
+     "id": 3,
+     "status": "AV",
+     "details": null,
+     "priority": "A",
+     "number": 169,
+     "street": "Unknown Street",
+     "unit": null,
+     "neighborhood': null,
+     "city": "Tijuana",
+     "state": "BC",
+     "zipcode": "92093",
+     "country": "MX",
+     "location": {
+       "latitude": "32.51667385665262",
+       "longitude": "-117.0299291610718"
+     },
+     "created_at": "2018-01-17T00:00:45.972000Z"
+     "ended_at": "2018-01-17T02:15:45.972000Z"
+     "comment": null,
+     "location_client": "clientUniqueId12345678",
+     "updated_by": 1,
+     "updated_on": "2018-01-17T01:15:45.972000Z",
+     "ambulancecalltime_set": null,   //need modified
+     "patient_set": null,  //need modified
+   }
+   ```
 
 ## Updating information
 1. Publish to `user/{username}/client/{client-id}/ambulance/{id}/data` to update ambulance information. 
