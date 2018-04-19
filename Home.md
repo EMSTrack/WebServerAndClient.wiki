@@ -118,28 +118,6 @@ Welcome to the WebServerAndClient wiki!
          "can_read": true,
          "can_write": true
        }
-     ],
-     "call": [
-       {
-         "call_id": 1,
-         "can_read": true,
-         "can_write": true
-       },
-       {
-         "call_id": 2,
-         "can_read": true,
-         "can_write": true
-       },
-       {
-         "call_id": 34,
-         "can_read": true,
-         "can_write": true
-       },
-       {
-         "call_id": 35,
-         "can_read": true,
-         "can_write": true
-       }
      ]
    }
    ```
@@ -260,7 +238,7 @@ Welcome to the WebServerAndClient wiki!
      "updated_by": 1,
      "updated_on": "2018-01-17T01:15:45.972000Z",
      "ambulancecalltime_set": null,   //need modified
-     "patient_set": null,  //need modified
+     "patient_set": [{"id": 345, "name": "A", "age": 37}]
    }
    ```
 
