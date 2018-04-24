@@ -35,6 +35,7 @@ Welcome to the WebServerAndClient wiki!
        "C": "Urgent"
        "D": "Less urgent"
        "E": "Not urgent"
+       "O": "Omega"
      },
      "call_status": {
        "O": "Ongoing"
