@@ -123,7 +123,7 @@ Welcome to the WebServerAndClient wiki!
    }
    ```
 
-## Additional handshake for ambulance clients
+## Additional handshake for ambulance MQTT clients
 
 ### Log in and out of applications
 
