@@ -183,7 +183,29 @@ Welcome to the WebServerAndClient wiki!
      "name": "Hospital Nuevo",
      "comment": null,
      "updated_by": 1,
-     "updated_on": "2018-01-16T18:17:19.678000Z"
+     "updated_on": "2018-01-16T18:17:19.678000Z",
+     "hospitalequipment_set": [
+       {
+         "hospital_id": 1,
+         "equipment_id": 6,
+         "equipment_name": "CT Scan",
+         "equipment_type": "B",
+         "value": "True",
+         "comment": null,
+         "updated_by": 9,
+         "updated_on": "2018-04-20T04:00:52.164571Z"
+       },
+       {
+         "hospital_id": 1,
+         "equipment_id": 4,
+         "equipment_name": "Number of Ventilators (ER)",
+         "equipment_type": "I",
+         "value": "5",
+         "comment": null,
+         "updated_by": 9,
+         "updated_on": "2018-04-20T03:59:55.016004Z"
+       }
+     ]
    }
    ```
 
@@ -199,11 +221,10 @@ Welcome to the WebServerAndClient wiki!
    ]
    ```
 
-4. Subscribe to `hospital/{id}/equipment/{equipment__name}/data` to retrieve hospital equipment information. Expected format is:
+4. Subscribe to `hospital/{id}/equipment/{equipment-id}/data` to retrieve hospital equipment information. Expected format is:
    ```
    {
      "hospital_id": 38,
-     "hospital_name": "Uno mas",
      "equipment_id": 2,
      "equipment_name": "Beds",
      "equipment_etype": "I",
@@ -248,7 +269,7 @@ Welcome to the WebServerAndClient wiki!
 
 2. Publish to `user/{username}/client/{client-id}/hospital/{id}/data` to update hospital information.
 
-3. Publish to `user/{username}/client/{client-id}/hospital/{id}/equipment/{equipment__name}/data` to update hospital equipment information.
+3. Publish to `user/{username}/client/{client-id}/hospital/{id}/equipment/{equipment-id}/data` to update hospital equipment information.
 
 Format is the same as shown in Section [Retrieving information](#retrieving-information).
 
