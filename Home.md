@@ -141,13 +141,13 @@ Welcome to the WebServerAndClient wiki!
 ### Accepting calls
 
 1. Subscribe to `ambulance/{ambulance-id}/call/{id}/status`
-2. If `ambulance/{ambulance-id}/call/{id}/status` == `request`, prompt user to accept call.
+2. If `ambulance/{ambulance-id}/call/{id}/status == "Requested"`, prompt user to accept call.
 3. If accepted, publish `{"location_client": client_id}` to `user/{username}/client/{client-id}/ambulance/{id}/data` and start streaming locations.
-4. Publish `accepted` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{id}/status`.
+4. Publish `"Accepted"` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{id}/status`.
 5. Subscribe to `call/{id}/data`
 6. Publish `patient bound` as status to `user/{username}/client/{client-id}/ambulance/{id}/data`
 7. Publish other status updates, e.g. `at patient`, `hospital bound`, etc, as status to `user/{username}/client/{client-id}/ambulance/{id}/data`.
-8. When call is finished, publish `ended` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{id}/status`
+8. When call is finished, publish `"Finished"` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{id}/status`
 9. Stop streaming location.
 
 ## Additional handshake for hospital clients
