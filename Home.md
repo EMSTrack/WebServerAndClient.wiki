@@ -127,8 +127,8 @@ Welcome to the WebServerAndClient wiki!
 
 ### Log in and out of applications
 
-1. Publish `"ambulance login"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` when logging in. 
-2. Publish `"ambulance logout"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` and `retain = true` when logging out.
+1. Publish `"ambulance login"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` when logging in. 
+2. Publish `"ambulance logout"` to `user/{username}/client/{client-id}/ambulance/{id}/status` with `qos = 2` when logging out.
 
 ### Requesting and streaming locations
 
