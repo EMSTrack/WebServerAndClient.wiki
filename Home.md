@@ -140,7 +140,7 @@ Welcome to the WebServerAndClient wiki!
 
 ### Accepting calls
 
-1. Subscribe to `ambulance/{ambulance-id}/call/{id}/status`
+1. Subscribe to `ambulance/{ambulance-id}/call/+/status`
 2. If `ambulance/{ambulance-id}/call/{id}/status == "Requested"`, prompt user to accept call.
 3. If accepted, publish `{"location_client": client_id}` to `user/{username}/client/{client-id}/ambulance/{id}/data` and start streaming locations.
 4. Publish `"Accepted"` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{id}/status`.
