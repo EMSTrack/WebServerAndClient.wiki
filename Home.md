@@ -38,9 +38,16 @@ Welcome to the WebServerAndClient wiki!
        "O": "Omega"
      },
      "call_status": {
-       "O": "Ongoing"
        "P": "Pending"
-       "F": "Finished"
+       "S": "Started"
+       "E": "Ended"
+     },
+     // The status for the ambulance in the call
+     "ambulance_call_status": {
+       "R": "Requested"
+       "O": "Onging"
+       "I": "Interrupted"
+       "C": "Completed"
      },
      "equipment_type": {
        "B": "Boolean",
@@ -267,9 +274,10 @@ Welcome to the WebServerAndClient wiki!
        "longitude": "-117.0299291610718"
      },
      "created_at": "2018-01-17T00:00:45.972000Z"
+     "pending_at": "2018-01-17T00:00:45.972000Z"
+     "started_at": "2018-01-17T00:01:00.972000Z"
      "ended_at": "2018-01-17T02:15:45.972000Z"
      "comment": null,
-     "location_client": "clientUniqueId12345678",
      "updated_by": 1,
      "updated_on": "2018-01-17T01:15:45.972000Z",
      "ambulancecalltime_set": null,   //need modified
