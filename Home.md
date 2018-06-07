@@ -147,16 +147,16 @@ Welcome to the WebServerAndClient wiki!
 
 ### Accepting calls
 
-1. Subscribe to `ambulance/{ambulance-id}/call/+/status`
-2. Wait for `"Requested"` in `ambulance/{ambulance-id}/call/{call-id}/status`, retrieve `call-id` and prompt user to accept call.
-3. If accepted, publish `{"location_client": client_id}` to `user/{username}/client/{client-id}/ambulance/{call-id}/data` and start streaming locations.
-4. Publish `"Accepted"` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{call-id}/status`.
+1. Make sure application is streaming location.
+2. Subscribe to `ambulance/{ambulance-id}/call/+/status`
+3. Wait for `"Requested"` in `ambulance/{ambulance-id}/call/{call-id}/status` and retrieve `call-id`.
+4. Subscribe to `call/{call-id}/data`
+5. Wait to retrieve data and prompt user to accept call.
+6. Publish `"Accepted"` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{call-id}/status`.
 5. Receive `"Ongoing"` on `ambulance/{ambulance-id}/call/{call-id}/status`.
-6. Subscribe to `call/{call-id}/data`
-7. Publish `patient bound` as status to `user/{username}/client/{client-id}/ambulance/{call-id}/data`
-8. Publish other status updates, e.g. `at patient`, `hospital bound`, etc, as status to `user/{username}/client/{client-id}/ambulance/{call-id}/data`.
-9. When call is finished, publish `"Finished"` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{call-id}/status`
-10. Stop streaming location.
+7. Publish *patient bound* (`PB`) as status to `user/{username}/client/{client-id}/ambulance/{call-id}/data`
+8. Publish other status updates, e.g. *at patient* (`AP`), *hospital bound* (`HB`), etc, as status to `user/{username}/client/{client-id}/ambulance/{call-id}/data`.
+9. When call is finished, publish `"Finished"` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{call-id}/status`.
 
 ## Additional handshake for hospital clients
 
