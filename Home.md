@@ -157,6 +157,20 @@ Welcome to the WebServerAndClient wiki!
 7. Publish *patient bound* (`PB`) as status to `user/{username}/client/{client-id}/ambulance/{call-id}/data`
 8. Publish other status updates, e.g. *at patient* (`AP`), *hospital bound* (`HB`), etc, as status to `user/{username}/client/{client-id}/ambulance/{call-id}/data`.
 9. When call is finished, publish `"Finished"` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{call-id}/status`.
+10. Receive `"Completed"` on `ambulance/{ambulance-id}/call/{call-id}/status`.
+11. Unsubscribe to `call/{call-id}/data`
+
+## Rejecting calls
+1. Follow steps 1.-5. as in "Accepting Calls".
+2. Publish `"Declined"` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{call-id}/status`.
+3. Receive `"Declined"` on `ambulance/{ambulance-id}/call/{call-id}/status`.
+4. Unsubscribe to `call/{call-id}/data`
+
+## Suspending calls
+1. Follow steps 1.-8. as in "Accepting Calls".
+2. Publish `"Suspended"` to `user/{username}/client/{client-id}/ambulance/{ambulance-id}/call/{call-id}/status`.
+3. Receive `"Requested"` on `ambulance/{ambulance-id}/call/{call-id}/status`.
+4. Unsubscribe to `call/{call-id}/data`
 
 ## Additional handshake for hospital clients
 
